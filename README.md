@@ -22,7 +22,7 @@ follow a black line automatically.
 
 ## Class Diagram
 
-**```**mermaid
+mermaid
 classDiagram
     class RobotCar {
         -Motor leftMotor
@@ -73,4 +73,3 @@ classDiagram
     PathFollower "1" *-- "1" Sensor
     CarController "1" *-- "1" RobotCar
     CarController "1" *-- "1" PathFollower
-**```**
