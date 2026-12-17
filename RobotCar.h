@@ -15,8 +15,12 @@ public:
     void moveForward();
     void turnLeft();
     void turnRight();
+    void slightLeft();
+    void slightRight();
     void stop();
     void setSpeed(int speed);
+
+    void setMotorSpeeds(int leftSpeed, int rightSpeed);
 };
 
 #endif

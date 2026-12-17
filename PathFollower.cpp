@@ -24,12 +24,18 @@ void PathFollower::begin() {
 }
 
 void PathFollower::followLine() {
+
+    // Remember the last line position
+    static float lastError = 0;
+    static unsigned long lastSeen = millis();
+
     bool farLeft = farLeftSensor.detectBlackLine();
     bool left = leftSensor.detectBlackLine();
     bool center = centerSensor.detectBlackLine();
     bool right = rightSensor.detectBlackLine();
     bool farRight = farRightSensor.detectBlackLine();
 
+    // Print sensor readings
     Serial.print(farLeft);
     Serial.print(" ");
     Serial.print(left);
@@ -41,22 +47,60 @@ void PathFollower::followLine() {
     Serial.print(farRight);
     Serial.print(" | ");
 
-    if (left && !right) {
-        car.turnLeft();
+    int total = farLeft + left + center + right + farRight;
+
+    // Search for the black line if it is lost
+    if (total == 0) {
+
+        if (millis() - lastSeen > 500) {
+            car.stop();
+            Serial.println("Line lost - stopped");
+        }
+        else if (lastError < 0) {
+            car.setMotorSpeeds(0, 100);
+            Serial.println("Searching left");
+        }
+        else if (lastError > 0) {
+            car.setMotorSpeeds(100, 0);
+            Serial.println("Searching right");
+        }
+        else {
+            car.stop();
+            Serial.println("No line direction");
+        }
+
+        return;
     }
-    else if (right && !left) {
-        car.turnRight();
+
+    // Calculate line position
+    float error = (-2 * farLeft - left + right + 2 * farRight)
+                  / (float)total;
+
+    // Remember the last nonzero direction
+    if (error != 0) {
+        lastError = error;
     }
-    else if (center) {
-        car.moveForward();
-    }
-    else if (farLeft) {
-        car.turnLeft();
-    }
-    else if (farRight) {
-        car.turnRight();
-    }
-    else {
-        car.stop();
-    }
+
+    lastSeen = millis();
+
+    int baseSpeed = 85;
+    float Kp = 40;
+
+    // Calculate steering correction
+    int correction = Kp * error;
+
+    int leftSpeed = constrain(baseSpeed + correction, 0, 120);
+    int rightSpeed = constrain(baseSpeed - correction, 0, 120);
+
+    car.setMotorSpeeds(leftSpeed, rightSpeed);
+
+    // Print motor speeds
+    Serial.print("Error: ");
+    Serial.print(error);
+
+    Serial.print(" | Left Motor: ");
+    Serial.print(leftSpeed);
+
+    Serial.print(" | Right Motor: ");
+    Serial.println(rightSpeed);
 }

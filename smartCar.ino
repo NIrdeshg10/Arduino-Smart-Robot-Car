@@ -1,4 +1,34 @@
+
 #include "RobotCar.h"
+#include "PathFollower.h"
+
+RobotCar car;
+
+PathFollower pathFollower(car, A0, A1, A2, A3, A4);
+
+void setup() {
+    Serial.begin(115200);
+
+    car.begin();
+    pathFollower.begin();
+
+    car.setSpeed(100);
+
+    delay(3000);
+
+    Serial.println("Line following started");
+}
+
+void loop() {
+    pathFollower.followLine();
+
+    delay(10);
+}
+
+
+
+
+/*#include "RobotCar.h"
 #include "PathFollower.h"
 
 RobotCar car;
@@ -48,5 +78,5 @@ void setup() {
 void loop() {
     // Empty 
 }
-
+*/
 
