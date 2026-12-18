@@ -16,6 +16,9 @@ public:
     void start();
     void stop();
     bool isRunning();
+    void reverse();
+
+    
 };
 
 #endif

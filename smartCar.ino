@@ -1,5 +1,44 @@
 
-#include "RobotCar.h"
+#include "CarController.h"
+
+CarController controller;
+
+void setup() {
+    controller.begin();
+}
+
+void loop() {
+    controller.update();
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*#include "RobotCar.h"
 #include "PathFollower.h"
 
 RobotCar car;
@@ -24,6 +63,20 @@ void loop() {
 
     delay(10);
 }
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

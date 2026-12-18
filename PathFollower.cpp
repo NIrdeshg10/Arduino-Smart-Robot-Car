@@ -46,8 +46,34 @@ void PathFollower::followLine() {
     Serial.print(" ");
     Serial.print(farRight);
     Serial.print(" | ");
-
+    
     int total = farLeft + left + center + right + farRight;
+
+   
+
+    // Calculate line position
+    float error = (-2 * farLeft - left + right + 2 * farRight)
+                  / (float)total;
+
+    // Remember the last nonzero direction
+    if (error != 0) {
+        lastError = error;
+    }
+
+    lastSeen = millis();
+
+    int baseSpeed = 85;
+    float Kp = 40;
+
+    // Calculate steering correction
+    int correction = Kp * error;
+
+    int leftSpeed = constrain(baseSpeed + correction, 0, 120);
+    int rightSpeed = constrain(baseSpeed - correction, 0, 120);
+
+    car.setMotorSpeeds(leftSpeed, rightSpeed);
+
+ 
 
     // Search for the black line if it is lost
     if (total == 0) {
@@ -71,28 +97,6 @@ void PathFollower::followLine() {
 
         return;
     }
-
-    // Calculate line position
-    float error = (-2 * farLeft - left + right + 2 * farRight)
-                  / (float)total;
-
-    // Remember the last nonzero direction
-    if (error != 0) {
-        lastError = error;
-    }
-
-    lastSeen = millis();
-
-    int baseSpeed = 85;
-    float Kp = 40;
-
-    // Calculate steering correction
-    int correction = Kp * error;
-
-    int leftSpeed = constrain(baseSpeed + correction, 0, 120);
-    int rightSpeed = constrain(baseSpeed - correction, 0, 120);
-
-    car.setMotorSpeeds(leftSpeed, rightSpeed);
 
     // Print motor speeds
     Serial.print("Error: ");

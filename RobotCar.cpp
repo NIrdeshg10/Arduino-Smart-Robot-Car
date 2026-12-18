@@ -89,3 +89,7 @@ void RobotCar::setMotorSpeeds(int leftSpeed, int rightSpeed) {
     else
         rightMotor.stop();
 }
+void RobotCar::moveBackward() {
+    leftMotor.reverse();
+    rightMotor.reverse();
+}

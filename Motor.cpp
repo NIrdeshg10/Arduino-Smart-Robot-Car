@@ -42,3 +42,12 @@ void Motor::stop() {
 bool Motor::isRunning() {
     return running;
 }
+
+void Motor::reverse() {
+    analogWrite(enablePin, 0);
+    digitalWrite(in1, LOW);
+    digitalWrite(in2, HIGH);
+    analogWrite(enablePin, speed);
+    running = true;
+}
+

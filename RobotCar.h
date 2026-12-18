@@ -21,6 +21,8 @@ public:
     void setSpeed(int speed);
 
     void setMotorSpeeds(int leftSpeed, int rightSpeed);
+    void moveBackward();
+
 };
 
 #endif
